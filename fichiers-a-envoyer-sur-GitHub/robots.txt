@@ -1,0 +1,7 @@
+# IT Training Center — Ets. ASSA
+User-agent: *
+Allow: /
+Disallow: /admin/
+Disallow: /merci.html
+
+Sitemap: https://ittrainingcenter.netlify.app/sitemap.xml

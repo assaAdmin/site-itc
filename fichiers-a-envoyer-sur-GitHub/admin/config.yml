@@ -1,0 +1,181 @@
+# =====================================================================
+#  PANNEAU D'ADMINISTRATION (Decap CMS) — IT Training Center
+#  Adresse : https://ittrainingcenter.netlify.app/admin
+#  Connexion : avec le compte GitHub qui possède le dépôt (assaAdmin).
+#  Chaque « Publier » enregistre la modification sur GitHub,
+#  puis Netlify remet le site à jour tout seul (1 à 2 minutes).
+# =====================================================================
+
+backend:
+  name: github
+  # ⚠️ Doit correspondre EXACTEMENT à l'adresse du dépôt :
+  #    github.com/assaAdmin/site-itc  →  assaAdmin/site-itc
+  repo: assaAdmin/site-itc
+  branch: main
+
+# Où sont rangés les photos et vidéos envoyées depuis l'admin
+media_folder: "assets/gallery"
+public_folder: "/assets/gallery"
+
+publish_mode: simple
+locale: "fr"
+
+collections:
+
+  # ---------- 1) GALERIE : photos et vidéos ----------
+  - name: "galerie"
+    label: "Galerie (photos & vidéos)"
+    files:
+      - name: "gallery"
+        label: "Photos et vidéos de la galerie"
+        file: "data/gallery.json"
+        fields:
+          - label: "Éléments de la galerie"
+            name: "items"
+            widget: "list"
+            label_singular: "élément"
+            summary: "{{fields.date}} — {{fields.title}}"
+            fields:
+              - { label: "Titre", name: "title", widget: "string" }
+              - label: "Type"
+                name: "type"
+                widget: "select"
+                default: "image"
+                options:
+                  - { label: "Photo", value: "image" }
+                  - { label: "Vidéo courte (fichier MP4, moins de 50 Mo)", value: "video_file" }
+                  - { label: "Vidéo YouTube ou Facebook (lien)", value: "video" }
+              - label: "Photo (si type = Photo)"
+                name: "file"
+                widget: "image"
+                required: false
+                hint: "Choisissez la photo. Laissez vide pour une vidéo."
+              - label: "Fichier vidéo MP4 (si type = Vidéo courte)"
+                name: "video_file"
+                widget: "file"
+                required: false
+                hint: "Vidéo de moins de 50 Mo (environ 1 à 2 minutes). Pour une vidéo plus longue, mettez-la sur YouTube et utilisez le type « lien »."
+              - label: "Lien de la vidéo (si type = YouTube / Facebook)"
+                name: "video_url"
+                widget: "string"
+                required: false
+                hint: "Collez le lien YouTube ou Facebook."
+              - { label: "Description", name: "description", widget: "text", required: false }
+              - { label: "Date", name: "date", widget: "datetime", format: "YYYY-MM-DD", date_format: "DD/MM/YYYY", time_format: false, default: "" }
+
+  # ---------- 2) CHIFFRES CLÉS + PARCOURS ----------
+  - name: "evolution"
+    label: "Notre évolution (chiffres et parcours)"
+    files:
+      - name: "stats"
+        label: "Chiffres clés"
+        file: "data/stats.json"
+        fields:
+          - { label: "Titre de la section", name: "titre", widget: "string" }
+          - { label: "Date de mise à jour des chiffres", name: "mise_a_jour", widget: "datetime", format: "YYYY-MM-DD", date_format: "DD/MM/YYYY", time_format: false }
+          - label: "Chiffres"
+            name: "items"
+            widget: "list"
+            label_singular: "chiffre"
+            summary: "{{fields.valeur}}{{fields.suffixe}} {{fields.libelle}}"
+            hint: "Un chiffre laissé vide n'apparaît pas sur le site."
+            fields:
+              - { label: "Nombre (chiffres seulement, ex. 350)", name: "valeur", widget: "string", required: false }
+              - { label: "Après le nombre (ex. + ou %)", name: "suffixe", widget: "string", required: false }
+              - { label: "Texte sous le nombre", name: "libelle", widget: "string" }
+      - name: "parcours"
+        label: "Notre parcours (grandes étapes)"
+        file: "data/parcours.json"
+        fields:
+          - label: "Étapes"
+            name: "items"
+            widget: "list"
+            label_singular: "étape"
+            summary: "{{fields.annee}} — {{fields.titre}}"
+            fields:
+              - { label: "Année (ex. 2024)", name: "annee", widget: "string" }
+              - { label: "Titre de l'étape", name: "titre", widget: "string" }
+              - { label: "Petite explication", name: "texte", widget: "text", required: false }
+
+  # ---------- 3) PROCHAINES SESSIONS (s'affichent sur le site ; les sessions passées disparaissent seules) ----------
+  - name: "sessions"
+    label: "Prochaines sessions"
+    files:
+      - name: "sessions"
+        label: "Calendrier des sessions"
+        file: "data/sessions.json"
+        fields:
+          - label: "Sessions"
+            name: "items"
+            widget: "list"
+            label_singular: "session"
+            summary: "{{fields.date}} — {{fields.formation}}"
+            hint: "Tant qu'aucune session n'est ajoutée, la partie « Prochaines sessions » reste cachée sur le site."
+            fields:
+              - label: "Formation"
+                name: "formation"
+                widget: "select"
+                options:
+                  - "Cisco Certified Network Associate"
+                  - "MikroTik Certified Network Associate"
+                  - "Ubiquiti UniFi"
+                  - "Enterprise Network Engineering"
+                  - "Windows Server Administration"
+                  - "Cybersecurity Fundamentals"
+                  - "Intelligence Artificielle (IA)"
+              - { label: "Date de début", name: "date", widget: "datetime", format: "YYYY-MM-DD", date_format: "DD/MM/YYYY", time_format: false }
+              - { label: "Durée (ex. 6 semaines, 40 heures)", name: "duree", widget: "string", required: false }
+              - label: "Créneau"
+                name: "horaire"
+                widget: "select"
+                required: false
+                options: ["Matin", "Après-midi", "Soir", "Week-end"]
+              - label: "Mode"
+                name: "mode"
+                widget: "select"
+                required: false
+                options: ["Présentiel", "En ligne", "Hybride"]
+              - { label: "Prix (ex. 80 $)", name: "prix", widget: "string", required: false }
+              - { label: "Places restantes (0 = complet)", name: "places", widget: "string", required: false }
+
+  # ---------- 4) FORMATEURS ----------
+  - name: "formateurs"
+    label: "Nos formateurs"
+    files:
+      - name: "formateurs"
+        label: "Équipe pédagogique"
+        file: "data/formateurs.json"
+        fields:
+          - label: "Formateurs"
+            name: "items"
+            widget: "list"
+            label_singular: "formateur"
+            summary: "{{fields.nom}} — {{fields.certifications}}"
+            fields:
+              - { label: "Nom", name: "nom", widget: "string" }
+              - { label: "Rôle (ex. Formateur réseaux)", name: "role", widget: "string", required: false }
+              - { label: "Certifications (ex. Cisco CCNA, MikroTik MTCNA)", name: "certifications", widget: "string", required: false }
+              - { label: "Courte présentation", name: "bio", widget: "text", required: false }
+              - { label: "Photo", name: "photo", widget: "image", required: false }
+              - { label: "Lien pour vérifier la certification (Credly, Cisco…)", name: "lien", widget: "string", required: false }
+
+  # ---------- 5) TÉMOIGNAGES ----------
+  - name: "temoignages"
+    label: "Témoignages d'anciens apprenants"
+    files:
+      - name: "temoignages"
+        label: "Témoignages"
+        file: "data/temoignages.json"
+        fields:
+          - label: "Témoignages"
+            name: "items"
+            widget: "list"
+            label_singular: "témoignage"
+            summary: "{{fields.nom}} — {{fields.formation}}"
+            hint: "Demandez toujours l'accord de la personne avant de publier son nom et sa photo."
+            fields:
+              - { label: "Nom", name: "nom", widget: "string" }
+              - { label: "Poste actuel / entreprise", name: "poste", widget: "string", required: false }
+              - { label: "Formation suivie", name: "formation", widget: "string", required: false }
+              - { label: "Témoignage", name: "texte", widget: "text" }
+              - { label: "Photo", name: "photo", widget: "image", required: false }

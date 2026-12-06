@@ -1,0 +1,19 @@
+# =====================================================================
+#  EN-TÊTES DE SÉCURITÉ — IT Training Center (lu automatiquement par Netlify)
+#  Objectif : note A sur securityheaders.com.
+#  ⚠️ Si vous ajoutez un service extérieur (nouvelle vidéo, nouvel outil…) et qu'il ne s'affiche
+#     pas, il faut ajouter son adresse dans la ligne Content-Security-Policy ci-dessous.
+#  Le panneau /admin n'est pas gêné : son portail (netlify/edge-functions/portail-admin.js)
+#  retire la règle Content-Security-Policy pour les pages de l'administration.
+# =====================================================================
+/*
+  Strict-Transport-Security: max-age=31536000; includeSubDomains
+  X-Content-Type-Options: nosniff
+  X-Frame-Options: DENY
+  Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=(), usb=(), browsing-topics=()
+  Content-Security-Policy: default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https:; media-src 'self'; frame-src https://maps.google.com https://www.google.com https://www.youtube.com https://www.youtube-nocookie.com https://www.facebook.com; connect-src 'self'; form-action 'self'; base-uri 'self'; object-src 'none'; frame-ancestors 'none'; upgrade-insecure-requests
+
+# Les fichiers de données (galerie, sessions…) : toujours la version la plus récente
+/data/*
+  Cache-Control: no-cache
