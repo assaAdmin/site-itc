@@ -7,7 +7,12 @@
 <meta name="description" content="Inscrivez-vous à une formation chez IT Training Center (Ets. ASSA), Bukavu.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/style.css">
+<link rel="icon" type="image/png" sizes="64x64" href="assets/favicon.png">
+<link rel="canonical" href="https://ittrainingcenter.netlify.app/inscription.html">
+<meta property="og:title" content="Inscription — IT Training Center, Bukavu">
+<meta property="og:description" content="Inscrivez-vous en 2 minutes : CCNA, MTCNA, UniFi, Windows Server, cybersécurité, IA.">
+<meta property="og:image" content="https://ittrainingcenter.netlify.app/assets/partage.jpg">
+<link rel="stylesheet" href="css/style.css?v=20261205">
 </head>
 <body>
 
@@ -26,7 +31,7 @@
       <a href="index.html#apropos">Qui sommes-nous</a>
       <a href="index.html#services">Services</a>
       <a href="index.html#solutions">Solutions</a>
-      <a href="index.html#galerie">Galerie</a>
+      <a href="index.html#faq">Questions fréquentes</a>
       <a href="index.html#contact">Contact</a>
       <a href="inscription.html" class="btn btn-outline" aria-current="page">S'inscrire</a>
     </div>
@@ -45,7 +50,8 @@
 
   <section>
     <div class="container" style="max-width:640px;">
-      <form class="contact-form" name="inscription" method="POST" data-netlify="true" netlify-honeypot="bot-field">
+      <!-- Les demandes arrivent dans Netlify (Forms) et par e-mail ; après l'envoi, le visiteur voit merci.html -->
+      <form class="contact-form form-inscription" name="inscription" method="POST" action="/merci.html" data-netlify="true" netlify-honeypot="bot-field">
         <input type="hidden" name="form-name" value="inscription">
         <p style="display:none;">
           <label>Ne pas remplir : <input name="bot-field"></label>
@@ -53,15 +59,15 @@
 
         <div class="form-row">
           <label for="name">Nom complet</label>
-          <input type="text" id="name" name="name" required>
+          <input type="text" id="name" name="name" required autocomplete="name">
         </div>
         <div class="form-row">
           <label for="phone">Téléphone</label>
-          <input type="tel" id="phone" name="phone" placeholder="+243 ..." required>
+          <input type="tel" id="phone" name="phone" placeholder="+243 ... (de préférence votre numéro WhatsApp)" required autocomplete="tel">
         </div>
         <div class="form-row">
-          <label for="email">Email</label>
-          <input type="email" id="email" name="email" required>
+          <label for="email">Email (facultatif)</label>
+          <input type="email" id="email" name="email" autocomplete="email">
         </div>
         <div class="form-row">
           <label for="formation">Formation souhaitée</label>
@@ -73,7 +79,35 @@
             <option value="Enterprise Network Engineering">Enterprise Network Engineering</option>
             <option value="Windows Server Administration">Windows Server Administration</option>
             <option value="Cybersecurity Fundamentals">Cybersecurity Fundamentals</option>
+            <option value="Intelligence Artificielle (IA)">Intelligence Artificielle (IA)</option>
+            <option value="Formation sur mesure">Formation sur mesure (entreprise, groupe)</option>
             <option value="Autre / je ne sais pas encore">Autre / je ne sais pas encore</option>
+          </select>
+        </div>
+        <!-- Session : la liste est remplie avec data/sessions.json (prochaines sessions publiées dans /admin) -->
+        <div class="form-row" id="ligneSession" hidden>
+          <label for="session">Session</label>
+          <select id="session" name="session">
+            <option value="">— Première session disponible —</option>
+          </select>
+        </div>
+        <div class="form-row">
+          <label for="horaire">Créneau souhaité</label>
+          <select id="horaire" name="horaire">
+            <option value="">— Choisir —</option>
+            <option>Matin</option>
+            <option>Après-midi</option>
+            <option>Soir</option>
+            <option>Week-end</option>
+          </select>
+        </div>
+        <div class="form-row">
+          <label for="mode">Mode de formation</label>
+          <select id="mode" name="mode">
+            <option value="">— Choisir —</option>
+            <option>Présentiel (au centre, Bukavu)</option>
+            <option>En ligne</option>
+            <option>Hybride</option>
           </select>
         </div>
         <div class="form-row">
@@ -82,7 +116,7 @@
         </div>
 
         <button type="submit" class="btn btn-primary">Envoyer mon inscription</button>
-        <p class="form-note">Votre demande est envoyée directement à notre équipe. Nous vous recontacterons par téléphone ou e-mail pour confirmer votre inscription.</p>
+        <p class="form-note">Votre demande est envoyée directement à notre équipe. Nous vous recontactons par téléphone ou WhatsApp pour confirmer votre place et le calendrier. Paiement ensuite, en espèces au centre ou par Airtel Money (en une fois ou par acompte selon entente).</p>
       </form>
     </div>
   </section>
@@ -107,7 +141,7 @@
           <li><a href="index.html#apropos">Qui sommes-nous</a></li>
           <li><a href="index.html#services">Services</a></li>
           <li><a href="index.html#solutions">Nos solutions</a></li>
-          <li><a href="index.html#galerie">Galerie</a></li>
+          <li><a href="index.html#faq">Questions fréquentes</a></li>
           <li><a href="inscription.html">S'inscrire</a></li>
         </ul>
       </div>
@@ -126,8 +160,7 @@
     </div>
     <div class="footer-bottom">
       <span>© <span id="year"></span> IT Training Center — Ets. ASSA</span>
-      <!-- Accès à l'administration (galerie, chiffres, parcours) : connexion avec GitHub -->
-      <a class="lien-admin" href="/admin/" rel="nofollow"><svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>Espace administrateur</a>
+
       <span>Réseaux · Systèmes · Sans-fil · Cybersécurité · Fibre Optique · Cloud</span>
     </div>
   </div>
@@ -137,6 +170,6 @@
 <script src="js/langue.js"></script>
 <script src="js/main.js"></script>
 <script src="js/chat-widgets.js"></script>
-<script>document.getElementById('year').textContent = new Date().getFullYear();</script>
+<script src="js/inscription.js"></script>
 </body>
 </html>
